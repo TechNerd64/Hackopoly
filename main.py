@@ -116,7 +116,6 @@ tile_paths = {
             "path": "chance",
             "value": 0
         }
-    
 }
 
 def prepare_corner(corner_name):
@@ -162,6 +161,7 @@ def load_board():
     right_x = board_size - corner_width
 
     for i in range(tiles_per_side):
+        tile_image = prepare_tile(tile_paths[str(i + 1)]["path"])
         x = corner_width + i * tile_width
         y = corner_height + i * tile_width
 
