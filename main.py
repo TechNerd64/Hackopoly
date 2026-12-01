@@ -14,7 +14,7 @@ clock = pygame.time.Clock()
 
 corner_width = 150
 corner_height = 150
-tile_width = 103
+tile_width = 102
 tile_height = 150
 tiles_per_side = 9
 board_size = (2 * corner_width+ tiles_per_side * tile_width)
