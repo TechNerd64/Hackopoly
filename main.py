@@ -23,6 +23,49 @@ scale = 0.5
 background_color = (30, 30, 30)
 rotation_angle = 0
 
+tile_paths = {
+    "1": {
+        "path": "scratch-tile",
+        "value": 50
+    },
+    "2": {
+            "path": "personal-website",
+            "value": 50
+        },
+    "3": {
+            "path": "python",
+            "value": 100
+        },
+    "4": {
+            "path": "rust",
+            "value": 100
+        },
+    "5": {
+            "path": "java",
+            "value": 100
+        },
+    "6": {
+            "path": "pi",
+            "value": 200
+        },
+    "7": {
+            "path": "arduino",
+            "value": 200
+        },
+    "8": {
+            "path": "esp",
+            "value": 300
+        },
+    "9": {
+            "path": "linux",
+            "value": 500
+        },
+    "10": {
+            "path": "",
+            "value": 100
+        },
+    
+}
 
 def prepare_corner(corner_name):
     svg_path = f"assets/corners/{corner_name}.svg"
