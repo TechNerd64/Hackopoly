@@ -61,9 +61,61 @@ tile_paths = {
             "value": 500
         },
     "10": {
-            "path": "",
-            "value": 100
+            "path": "windows",
+            "value": 500
         },
+    "11": {
+            "path": "evo",
+            "value": 500
+        },
+    "12": {
+            "path": "godot",
+            "value": 750
+        },
+    "13": {
+            "path": "pygame",
+            "value": 750
+        },
+    "14": {
+            "path": "turbowarp",
+            "value": 750
+        },
+    "15": {
+            "path": "git",
+            "value": 1000
+        },
+    "16": {
+            "path": "github",
+            "value": 1000
+        },
+    "17": {
+            "path": "vscode",
+            "value": 1000
+        },
+    "18": {
+            "path": "cpu",
+            "value": 1000
+        },
+    "19": {
+            "path": "gpu",
+            "value": 1000
+        },
+    "20": {
+            "path": "ram",
+            "value": 2000
+        },
+    "21": {
+            "path": "hq",
+            "value": 3000
+        },
+    "22": {
+            "path": "4",
+            "value": 4
+        },
+    "chance": {
+            "path": "chance",
+            "value": 0
+        }
     
 }
 
