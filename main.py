@@ -1,5 +1,5 @@
 import pygame
-import cairosvg
+import resvg_py as resvg
 import io
 import sys
 
@@ -121,10 +121,10 @@ tile_paths = {
 def prepare_corner(corner_name):
     svg_path = f"assets/corners/{corner_name}.svg"
 
-    png_data = cairosvg.svg2png(
-        url=svg_path,
-        output_width=corner_width * render_scale,
-        output_height=corner_height * render_scale
+    png_data = resvg.svg_to_bytes(
+        svg_path=svg_path,
+        width=corner_width * render_scale,
+        height=corner_height * render_scale
     )
 
     image = pygame.image.load(io.BytesIO(png_data)).convert_alpha()
@@ -135,10 +135,10 @@ def prepare_corner(corner_name):
 def prepare_tile(tile_name):
     svg_path = f"assets/tiles/{tile_name}.svg"
 
-    png_data = cairosvg.svg2png(
-        url=svg_path,
-        output_width=tile_width * render_scale,
-        output_height=tile_height * render_scale
+    png_data = resvg.svg_to_bytes(
+        svg_path=svg_path,
+        width=tile_width * render_scale,
+        height=tile_height * render_scale
     )
 
     image = pygame.image.load(io.BytesIO(png_data)).convert_alpha()
