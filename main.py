@@ -203,6 +203,12 @@ while running:
     rotated_rect = rotated_surface.get_rect(center=(screen_width // 2, screen_height // 2))
     screen.blit(rotated_surface, rotated_rect)
 
+    # Get average FPS over the last 10 frames and draw it (stolen from google)
+    font = pygame.font.Font(None, 36)
+    fps = clock.get_fps()
+    fps_text = font.render(f"FPS: {fps:.0f}", True, (0, 255, 0))
+    screen.blit(fps_text, (10, 10))
+
     pygame.display.flip()
 
     clock.tick(60)
