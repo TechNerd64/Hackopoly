@@ -3,11 +3,13 @@ import pygame
 
 x_offset = 0
 y_offset = 0
-
+rotation_angle = 0
 movement_speed = 5
 
 def handle_controls():
-    global x_offset, y_offset
+    global x_offset, y_offset, rotation_angle, movement_speed
+
+    rotation_angle -= (0.025 * movement_speed)  # Rotate the board based on movement speed
 
     keys = pygame.key.get_pressed()
 

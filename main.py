@@ -3,6 +3,7 @@ import pygame
 import sys
 
 from assets.code.board import Board
+import assets.code.controls as controls
 from assets.code.controls import handle_controls
 
 pygame.init()
@@ -17,7 +18,7 @@ clock = pygame.time.Clock()
 
 background_color = (30, 30, 30)
 scale = 0.5
-rotation_angle = 0
+
 
 # Initialize board
 board = Board()
@@ -30,9 +31,10 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-    # Handle controls
+    # Handle controls and board rotation
+    rotation_angle = controls.rotation_angle
     handle_controls()
-    
+
     screen.fill(background_color)
 
     # Draw board

@@ -82,7 +82,7 @@ class Board:
             io.BytesIO(png_data)
         ).convert_alpha()
 
-        return pygame.transform.smoothscale(
+        return pygame.transform.smoothscale_by(
             image,
             (self.corner_width, self.corner_height)
         )
@@ -101,7 +101,7 @@ class Board:
             io.BytesIO(png_data)
         ).convert_alpha()
 
-        return pygame.transform.smoothscale(
+        return pygame.transform.smoothscale_by(
             image,
             (self.tile_width, self.tile_height)
         )
@@ -126,26 +126,26 @@ class Board:
             tile_image = self.prepare_tile(self.tile_paths[tile_id]["path"])
 
             # Top row
-            if i < 9:
+            if i < self.tiles_per_side:
                 x = self.corner_width + i * self.tile_width
-                y = top_y
+                y = 0
                 tile_image = pygame.transform.rotate(tile_image, 180)
 
             # Right column
-            elif i < 18:
-                x = self.board_size - self.corner_height
-                y = self.corner_height + (i - 9) * self.tile_width
+            elif i < self.tiles_per_side * 2:
+                x = self.board_size - self.tile_height
+                y = self.corner_height + (i - self.tiles_per_side) * self.tile_width
                 tile_image = pygame.transform.rotate(tile_image, 90)
 
             # Bottom row
-            elif i < 27:
-                x = self.corner_width - (i - 18) * self.tile_width
+            elif i < self.tiles_per_side * 3:
+                x = self.corner_width + (self.tiles_per_side - 1 - (i - self.tiles_per_side * 2)) * self.tile_width
                 y = self.board_size - self.corner_height
 
             # Left column
             else:
                 x = 0
-                y = self.board_size - self.corner_height - (i - 27) * self.tile_width
+                y = self.corner_height + (self.tiles_per_side - 1 - (i - self.tiles_per_side * 3)) * self.tile_width
                 tile_image = pygame.transform.rotate(tile_image, -90)
 
             board_surface.blit(tile_image, (x, y))
