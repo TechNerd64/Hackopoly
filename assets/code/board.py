@@ -12,7 +12,7 @@ class Board:
         corner_height=150,
         tile_width=102,
         tile_height=150,
-        tiles_per_side=9,
+        tiles_per_side=7,
         render_scale=3,
         x_offset=0,
         y_offset=0
@@ -133,21 +133,20 @@ class Board:
 
             # Right column
             elif i < 18:
-                x = self.board_size - self.corner_width
-                y = self.corner_height + (i - 9) * self.tile_height
+                x = self.board_size - self.corner_height
+                y = self.corner_height + (i - 9) * self.tile_width
                 tile_image = pygame.transform.rotate(tile_image, 90)
 
             # Bottom row
             elif i < 27:
-                x = self.board_size - self.corner_width - (i - 18) * self.tile_width
+                x = self.corner_width - (i - 18) * self.tile_width
                 y = self.board_size - self.corner_height
-                tile_image = pygame.transform.rotate(tile_image, 0)
 
             # Left column
             else:
-                x = left_x
-                y = self.board_size - self.corner_height - (i - 27) * self.tile_height
-                tile_image = pygame.transform.rotate(tile_image, 270)
+                x = 0
+                y = self.board_size - self.corner_height - (i - 27) * self.tile_width
+                tile_image = pygame.transform.rotate(tile_image, -90)
 
             board_surface.blit(tile_image, (x, y))
         # Draw corners once, after the tiles
