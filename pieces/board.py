@@ -54,6 +54,7 @@ class Board:
         }
         self.board_surface = self.load_board()
 
+## For loading corner images
 def prepare_corner(corner_name):
     svg_path = f"assets/corners/{corner_name}.svg"
 
@@ -67,7 +68,7 @@ def prepare_corner(corner_name):
     image = pygame.transform.smoothscale(image, (self.corner_width, self.corner_height))
     return image
 
-
+## For loading tile images *duh*
 def prepare_tile(tile_name):
     svg_path = f"assets/tiles/{tile_name}.svg"
 
@@ -81,3 +82,39 @@ def prepare_tile(tile_name):
     image = pygame.transform.smoothscale(image, (self.tile_width, self.tile_height))
     return image
 
+def load_board(self):
+    board_surface = pygame.Surface((self.board_size, self.board_size), pygame.SRCALPHA)
+
+    # Prepare corner and tile images
+    corner_image = prepare_corner("GO")
+
+    top_y = self.y_offset
+    bottom_y = (self.board_size - self.corner_height) + self.y_offset
+
+    left_x = self.x_offset
+    right_x = (self.board_size - self.corner_width) + self.x_offset
+
+    for i in range(self.tiles_per_side):
+        tile_image = prepare_tile(self.tile_paths[str(i + 1)]["path"])
+
+        x = (self.corner_width + i * self.tile_width) + self.x_offset
+        y = (self.corner_height + i * self.tile_width) + self.y_offset
+
+        bottom_tile = tile_image
+        top_tile = pygame.transform.rotate(tile_image, 180)
+        right_tile = pygame.transform.rotate(tile_image, 90)
+        left_tile = pygame.transform.rotate(tile_image, -90)
+
+        # Blit tiles to the board surface
+        board_surface.blit(bottom_tile, (x, bottom_y))
+        board_surface.blit(top_tile, (x, top_y))
+        board_surface.blit(right_tile, (right_x, y))
+        board_surface.blit(left_tile, (left_x, y))
+
+    # Blit corners to the board surface
+    board_surface.blit(corner_image, (left_x, top_y))  # Top-left corner
+    board_surface.blit(pygame.transform.rotate(corner_image, 90), (right_x, top_y))  # Top-right corner
+    board_surface.blit(pygame.transform.rotate(corner_image, 180), (right_x, bottom_y))  # Bottom-right corner
+    board_surface.blit(pygame.transform.rotate(corner_image, -90), (left_x, bottom_y))  # Bottom-left corner
+
+    return board_surface
