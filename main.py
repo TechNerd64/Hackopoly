@@ -34,7 +34,7 @@ scale = vars.scale
 board = Board()
 memory_usage("After board initialization")
 # FPS font
-font = pygame.font.Font(None, 36)
+font = pygame.font.Font("assets/fonts/syne.ttf", 36)
 running = True
 
 while running:
