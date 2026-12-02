@@ -122,32 +122,34 @@ class Board:
         right_x = self.board_size - self.corner_width + controls.x_offset
 
         # Load and position tiles
-        for i in range(self.tiles_per_side):
-            tile_image = self.prepare_tile(
-                self.tile_paths[str(i + 1)]["path"]
-            )
+        for i in tile_id in enumerate(self.board_layout):
+            tile_image = self.prepare_tile(self.tile_paths[tile_id]["path"])
 
-            x = (
-                self.corner_width +
-                i * self.tile_width +
-                controls.x_offset
-            )
+            # Top row
+            if i < 9:
+                x = self.corner_width + i * self.tile_width
+                y = top_y
+                tile_image = pygame.transform.rotate(tile_image, 180)
 
-            y = (
-                self.corner_height +
-                i * self.tile_width +
-                controls.y_offset
-            )
+            # Right column
+            elif i < 18:
+                x = self.board_size - self.corner_width
+                y = self.corner_height + (i - 9) * self.tile_height
+                tile_image = pygame.transform.rotate(tile_image, 90)
 
-            top_tile = pygame.transform.rotate(tile_image, 180)
-            right_tile = pygame.transform.rotate(tile_image, 90)
-            left_tile = pygame.transform.rotate(tile_image, -90)
+            # Bottom row
+            elif i < 27:
+                x = self.board_size - self.corner_width - (i - 18) * self.tile_width
+                y = self.board_size - self.corner_height
+                tile_image = pygame.transform.rotate(tile_image, 0)
 
-            board_surface.blit(top_tile, (x, top_y))
-            board_surface.blit(tile_image, (x, bottom_y))
-            board_surface.blit(left_tile, (left_x, y))
-            board_surface.blit(right_tile, (right_x, y))
+            # Left column
+            else:
+                x = left_x
+                y = self.board_size - self.corner_height - (i - 27) * self.tile_height
+                tile_image = pygame.transform.rotate(tile_image, 270)
 
+            board_surface.blit(tile_image, (x, y))
         # Draw corners once, after the tiles
         board_surface.blit(corner_image, (0, 0))
 
