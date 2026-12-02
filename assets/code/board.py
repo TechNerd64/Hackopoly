@@ -1,6 +1,8 @@
+
 import pygame
 import resvg_py as resvg
 import io
+
 
 class Board:
     def __init__(
@@ -24,7 +26,10 @@ class Board:
         self.x_offset = x_offset
         self.y_offset = y_offset
 
-        self.board_size = (2 * self.corner_width + self.tiles_per_side * self.tile_width)
+        self.board_size = (
+            2 * self.corner_width +
+            self.tiles_per_side * self.tile_width
+        )
 
         # Board Tile Paths and Values
         self.tile_paths = {
@@ -52,67 +57,90 @@ class Board:
             "22": {"path": "4", "value": 4},
             "chance": {"path": "chance", "value": 0}
         }
+
         self.board_surface = self.load_board()
 
-## For loading corner images
-def prepare_corner(corner_name):
-    svg_path = f"assets/corners/{corner_name}.svg"
+    # Load corner SVG
+    def prepare_corner(self, corner_name):
+        svg_path = f"assets/corners/{corner_name}.svg"
 
-    png_data = resvg.svg_to_bytes(
-        svg_path=svg_path,
-        width=self.corner_width * self.render_scale,
-        height=self.corner_height * self.render_scale
-    )
-
-    image = pygame.image.load(io.BytesIO(png_data)).convert_alpha()
-    image = pygame.transform.smoothscale(image, (self.corner_width, self.corner_height))
-    return image
-
-## For loading tile images *duh*
-def prepare_tile(tile_name):
-    svg_path = f"assets/tiles/{tile_name}.svg"
-
-    png_data = resvg.svg_to_bytes(
-        svg_path=svg_path,
-        width=self.tile_width * self.render_scale,
-        height=self.tile_height * self.render_scale
-    )
-
-    image = pygame.image.load(io.BytesIO(png_data)).convert_alpha()
-    image = pygame.transform.smoothscale(image, (self.tile_width, self.tile_height))
-    return image
-
-def load_board(self):
-    board_surface = pygame.Surface(
-        (self.board_size, self.board_size),
-        pygame.SRCALPHA
-    )
-
-    corner_image = self.prepare_corner("GO")
-
-    top_y = self.y_offset
-    bottom_y = self.board_size - self.corner_height + self.y_offset
-
-    left_x = self.x_offset
-    right_x = self.board_size - self.corner_width + self.x_offset
-
-    for i in range(self.tiles_per_side):
-        tile_image = self.prepare_tile(
-            self.tile_paths[str(i + 1)]["path"]
+        png_data = resvg.svg_to_bytes(
+            svg_path=svg_path,
+            width=self.corner_width * self.render_scale,
+            height=self.corner_height * self.render_scale
         )
 
-        x = self.corner_width + i * self.tile_width + self.x_offset
-        y = self.corner_height + i * self.tile_width + self.y_offset
+        image = pygame.image.load(
+            io.BytesIO(png_data)
+        ).convert_alpha()
 
-        top_tile = pygame.transform.rotate(tile_image, 180)
-        right_tile = pygame.transform.rotate(tile_image, 90)
-        left_tile = pygame.transform.rotate(tile_image, -90)
+        return pygame.transform.smoothscale(
+            image,
+            (self.corner_width, self.corner_height)
+        )
 
-        board_surface.blit(top_tile, (x, top_y))
-        board_surface.blit(tile_image, (x, bottom_y))
-        board_surface.blit(left_tile, (left_x, y))
-        board_surface.blit(right_tile, (right_x, y))
+    # Load tile SVG
+    def prepare_tile(self, tile_name):
+        svg_path = f"assets/tiles/{tile_name}.svg"
 
+        png_data = resvg.svg_to_bytes(
+            svg_path=svg_path,
+            width=self.tile_width * self.render_scale,
+            height=self.tile_height * self.render_scale
+        )
+
+        image = pygame.image.load(
+            io.BytesIO(png_data)
+        ).convert_alpha()
+
+        return pygame.transform.smoothscale(
+            image,
+            (self.tile_width, self.tile_height)
+        )
+
+    # Build the board surface
+    def load_board(self):
+        board_surface = pygame.Surface(
+            (self.board_size, self.board_size),
+            pygame.SRCALPHA
+        )
+
+        corner_image = self.prepare_corner("GO")
+
+        top_y = self.y_offset
+        bottom_y = self.board_size - self.corner_height + self.y_offset
+
+        left_x = self.x_offset
+        right_x = self.board_size - self.corner_width + self.x_offset
+
+        # Load and position tiles
+        for i in range(self.tiles_per_side):
+            tile_image = self.prepare_tile(
+                self.tile_paths[str(i + 1)]["path"]
+            )
+
+            x = (
+                self.corner_width +
+                i * self.tile_width +
+                self.x_offset
+            )
+
+            y = (
+                self.corner_height +
+                i * self.tile_width +
+                self.y_offset
+            )
+
+            top_tile = pygame.transform.rotate(tile_image, 180)
+            right_tile = pygame.transform.rotate(tile_image, 90)
+            left_tile = pygame.transform.rotate(tile_image, -90)
+
+            board_surface.blit(top_tile, (x, top_y))
+            board_surface.blit(tile_image, (x, bottom_y))
+            board_surface.blit(left_tile, (left_x, y))
+            board_surface.blit(right_tile, (right_x, y))
+
+        # Draw corners once, after the tiles
         board_surface.blit(corner_image, (0, 0))
 
         board_surface.blit(
@@ -120,14 +148,37 @@ def load_board(self):
             (self.board_size - self.corner_width, 0)
         )
 
-        board_surface.blit(pygame.transform.rotate(corner_image, 90),(0, self.board_size - self.corner_height))
-        board_surface.blit(pygame.transform.rotate(corner_image, 180),(self.board_size - self.corner_width,self.board_size - self.corner_height))
+        board_surface.blit(
+            pygame.transform.rotate(corner_image, 90),
+            (0, self.board_size - self.corner_height)
+        )
+
+        board_surface.blit(
+            pygame.transform.rotate(corner_image, 180),
+            (
+                self.board_size - self.corner_width,
+                self.board_size - self.corner_height
+            )
+        )
 
         return board_surface
 
-def draw(self, screen, scale=1, rotation_angle=0):
+    # Display the board
+    def draw(self, screen, scale=1, rotation_angle=0):
         scaled_size = round(self.board_size * scale)
-        scaled_board = pygame.transform.smoothscale(self.board_surface,(scaled_size, scaled_size))
-        rotated_surface = pygame.transform.rotate(scaled_board,rotation_angle)
-        rotated_rect = rotated_surface.get_rect(center=screen.get_rect().center)
+
+        scaled_board = pygame.transform.smoothscale(
+            self.board_surface,
+            (scaled_size, scaled_size)
+        )
+
+        rotated_surface = pygame.transform.rotate(
+            scaled_board,
+            rotation_angle
+        )
+
+        rotated_rect = rotated_surface.get_rect(
+            center=screen.get_rect().center
+        )
+
         screen.blit(rotated_surface, rotated_rect)
