@@ -19,7 +19,9 @@ tile_height = 150
 tiles_per_side = 9
 board_size = (2 * corner_width+ tiles_per_side * tile_width)
 render_scale = 3
-scale = 0.5
+scale = 1
+x_offset = -100
+y_offset = 0
 background_color = (30, 30, 30)
 rotation_angle = 0
 
@@ -142,9 +144,7 @@ def prepare_tile(tile_name):
     )
 
     image = pygame.image.load(io.BytesIO(png_data)).convert_alpha()
-
     image = pygame.transform.smoothscale(image, (tile_width, tile_height))
-
     return image
 
 
@@ -154,17 +154,16 @@ def load_board():
     corner_image = prepare_corner("GO")
     tile_image = prepare_tile("scratch-tile")
 
-    top_y = 0
-    bottom_y = board_size - corner_height
+    top_y = y_offset
+    bottom_y = (board_size - corner_height) + y_offset
 
-    left_x = 0
-    right_x = board_size - corner_width
+    left_x = x_offset
+    right_x = (board_size - corner_width) + x_offset
 
     for i in range(tiles_per_side):
         tile_image = prepare_tile(tile_paths[str(i + 1)]["path"])
-        x = corner_width + i * tile_width
-        y = corner_height + i * tile_width
-
+        x = (corner_width + i * tile_width) + x_offset
+        y = (corner_height + i * tile_width) + y_offset
         bottom_tile = tile_image
         top_tile = pygame.transform.rotate(tile_image, 180)
         right_tile = pygame.transform.rotate(tile_image, 90)
