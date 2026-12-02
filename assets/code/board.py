@@ -122,7 +122,7 @@ class Board:
         right_x = self.board_size - self.corner_width + controls.x_offset
 
         # Load and position tiles
-        for i in tile_id in enumerate(self.board_layout):
+        for i, tile_id in enumerate(self.board_layout):
             tile_image = self.prepare_tile(self.tile_paths[tile_id]["path"])
 
             # Top row
