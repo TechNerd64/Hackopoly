@@ -1,0 +1,54 @@
+import pygame
+import resvg_py as resvg
+import io
+
+class Board:
+    def __init__(
+        self,
+        corner_width=150,
+        corner_height=150,
+        tile_width=102,
+        tile_height=150,
+        tiles_per_side=9,
+        render_scale=3,
+        x_offset=-100,
+        y_offset=0
+    ):
+        self.corner_width = corner_width
+        self.corner_height = corner_height
+        self.tile_width = tile_width
+        self.tile_height = tile_height
+        self.tiles_per_side = tiles_per_side
+        self.render_scale = render_scale
+
+        self.x_offset = x_offset
+        self.y_offset = y_offset
+
+        self.board_size = (2 * self.corner_width + self.tiles_per_side * self.tile_width)
+
+        # Board Tile Paths and Values
+        self.tile_paths = {
+            "1": {"path": "scratch-tile", "value": 50},
+            "2": {"path": "personal-website", "value": 50},
+            "3": {"path": "python", "value": 100},
+            "4": {"path": "rust", "value": 100},
+            "5": {"path": "java", "value": 100},
+            "6": {"path": "pi", "value": 200},
+            "7": {"path": "arduino", "value": 200},
+            "8": {"path": "esp", "value": 300},
+            "9": {"path": "linux", "value": 500},
+            "10": {"path": "windows", "value": 500},
+            "11": {"path": "evo", "value": 500},
+            "12": {"path": "godot", "value": 750},
+            "13": {"path": "pygame", "value": 750},
+            "14": {"path": "turbowarp", "value": 750},
+            "15": {"path": "git", "value": 1000},
+            "16": {"path": "github", "value": 1000},
+            "17": {"path": "vscode", "value": 1000},
+            "18": {"path": "cpu", "value": 1000},
+            "19": {"path": "gpu", "value": 1000},
+            "20": {"path": "ram", "value": 2000},
+            "21": {"path": "hq", "value": 3000},
+            "22": {"path": "4", "value": 4},
+            "chance": {"path": "chance", "value": 0}
+        }
