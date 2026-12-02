@@ -3,6 +3,7 @@ import pygame
 import sys
 
 from assets.code.board import Board
+from assets.code.controls import handle_controls
 
 pygame.init()
 
@@ -29,6 +30,9 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+    # Handle controls
+    handle_controls()
+    
     screen.fill(background_color)
 
     # Draw board

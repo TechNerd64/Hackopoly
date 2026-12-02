@@ -179,7 +179,10 @@ class Board:
         )
 
         rotated_rect = rotated_surface.get_rect(
-            center=screen.get_rect().center
+            center=(
+                screen.get_width() // 2 + controls.x_offset,
+                screen.get_height() // 2 + controls.y_offset
+            )
         )
 
         screen.blit(rotated_surface, rotated_rect)
