@@ -68,6 +68,10 @@ class Board:
         ]
 
         self.board_surface = self.load_board()
+        self.scaled_board = pygame.transform.smoothscale_by(
+                self.board_surface,
+                vars.scale
+                )
 
     # Load corner SVG
     def prepare_corner(self, corner_name):
@@ -116,55 +120,63 @@ class Board:
 
         corner_image = self.prepare_corner("GO")
 
-        top_y = controls.y_offset
-        bottom_y = self.board_size - self.corner_height + controls.y_offset
+        # Cache rendered SVGs
+        tile_cache = {}
 
-        left_x = controls.x_offset
-        right_x = self.board_size - self.corner_width + controls.x_offset
-
-        # Load and position tiles
         for i, tile_id in enumerate(self.board_layout):
-            tile_image = self.prepare_tile(self.tile_paths[tile_id]["path"])
+            tile_name = self.tile_paths[tile_id]["path"]
+
+            if tile_name not in tile_cache:
+                tile_cache[tile_name] = self.prepare_tile(tile_name)
+
+            tile_image = tile_cache[tile_name]
 
             # Top row
             if i < self.tiles_per_side:
                 x = self.corner_width + i * self.tile_width
                 y = 0
-                tile_image = pygame.transform.rotozoom(tile_image, 180, vars.scale)
+                tile_image = pygame.transform.rotate(tile_image, 180)
 
             # Right column
             elif i < self.tiles_per_side * 2:
                 x = self.board_size - self.tile_height
                 y = self.corner_height + (i - self.tiles_per_side) * self.tile_width
-                tile_image = pygame.transform.rotozoom(tile_image, 90, vars.scale)
+                tile_image = pygame.transform.rotate(tile_image, 90)
 
             # Bottom row
             elif i < self.tiles_per_side * 3:
-                x = self.corner_width + (self.tiles_per_side - 1 - (i - self.tiles_per_side * 2)) * self.tile_width
+                x = self.corner_width + (
+                    self.tiles_per_side - 1 -
+                    (i - self.tiles_per_side * 2)
+                ) * self.tile_width
                 y = self.board_size - self.corner_height
 
             # Left column
             else:
                 x = 0
-                y = self.corner_height + (self.tiles_per_side - 1 - (i - self.tiles_per_side * 3)) * self.tile_width
-                tile_image = pygame.transform.rotozoom(tile_image, -90, vars.scale)
+                y = self.corner_height + (
+                    self.tiles_per_side - 1 -
+                    (i - self.tiles_per_side * 3)
+                ) * self.tile_width
+                tile_image = pygame.transform.rotate(tile_image, -90)
 
             board_surface.blit(tile_image, (x, y))
-        # Draw corners once, after the tiles
+
+        # Corners
         board_surface.blit(corner_image, (0, 0))
 
         board_surface.blit(
-            pygame.transform.rotozoom(corner_image, 270, vars.scale),
+            pygame.transform.rotate(corner_image, 270),
             (self.board_size - self.corner_width, 0)
         )
 
         board_surface.blit(
-            pygame.transform.rotozoom(corner_image, 90, vars.scale),
+            pygame.transform.rotate(corner_image, 90),
             (0, self.board_size - self.corner_height)
         )
 
         board_surface.blit(
-            pygame.transform.rotozoom(corner_image, 180,  vars.scale),
+            pygame.transform.rotate(corner_image, 180),
             (
                 self.board_size - self.corner_width,
                 self.board_size - self.corner_height
@@ -174,25 +186,21 @@ class Board:
         return board_surface
 
     # Display the board
-    def draw(self, screen, scale=1, rotation_angle=0):
-        scaled_size = round(self.board_size * scale)
-
-        scaled_board = pygame.transform.smoothscale_by(
-            self.board_surface,
-            (scaled_size, scaled_size)
-        )
-
-        rotated_surface = pygame.transform.rotozoom(
-            scaled_board,
+def draw(self, screen, rotation_angle=0):
+    if not hasattr(self, "last_angle") or self.last_angle != rotation_angle:
+        self.rotated_surface = pygame.transform.rotozoom(
+            self.scaled_board,
             rotation_angle,
-            vars.scale
+            1
         )
 
-        rotated_rect = rotated_surface.get_rect(
-            center=(
-                screen.get_width() // 2 + controls.x_offset,
-                screen.get_height() // 2 + controls.y_offset
-            )
-        )
+        self.last_angle = rotation_angle
 
-        screen.blit(rotated_surface, rotated_rect)
+    rotated_rect = self.rotated_surface.get_rect(
+        center=(
+            screen.get_width() // 2 + controls.x_offset,
+            screen.get_height() // 2 + controls.y_offset
+        )
+    )
+
+    screen.blit(self.rotated_surface, rotated_rect)
