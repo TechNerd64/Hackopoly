@@ -68,10 +68,13 @@ class Board:
         ]
 
         self.board_surface = self.load_board()
-        self.scaled_board = pygame.transform.smoothscale_by(
-                self.board_surface,
-                vars.scale
-                )
+        self.scaled_board = pygame.transform.smoothscale(
+        self.board_surface,
+        ( 
+            int(self.board_size * vars.scale),
+            int(self.board_size * vars.scale)
+        )
+)
 
     # Load corner SVG
     def prepare_corner(self, corner_name):
@@ -87,7 +90,7 @@ class Board:
             io.BytesIO(png_data)
         ).convert_alpha()
 
-        return pygame.transform.smoothscale_by(
+        return pygame.transform.smoothscale(
             image,
             (self.corner_width, self.corner_height)
         )
@@ -106,7 +109,7 @@ class Board:
             io.BytesIO(png_data)
         ).convert_alpha()
 
-        return pygame.transform.smoothscale_by(
+        return pygame.transform.smoothscale(
             image,
             (self.tile_width, self.tile_height)
         )
@@ -186,21 +189,21 @@ class Board:
         return board_surface
 
     # Display the board
-def draw(self, screen, rotation_angle=0):
-    if not hasattr(self, "last_angle") or self.last_angle != rotation_angle:
-        self.rotated_surface = pygame.transform.rotozoom(
-            self.scaled_board,
-            rotation_angle,
-            1
+    # Display the board
+    def draw(self, screen, rotation_angle=0):
+        if not hasattr(self, "last_angle") or self.last_angle != rotation_angle:
+            self.rotated_surface = pygame.transform.rotate(
+                self.scaled_board,
+                rotation_angle
+            )
+
+            self.last_angle = rotation_angle
+
+        rotated_rect = self.rotated_surface.get_rect(
+            center=(
+                screen.get_width() // 2 + controls.x_offset,
+                screen.get_height() // 2 + controls.y_offset
+            )
         )
 
-        self.last_angle = rotation_angle
-
-    rotated_rect = self.rotated_surface.get_rect(
-        center=(
-            screen.get_width() // 2 + controls.x_offset,
-            screen.get_height() // 2 + controls.y_offset
-        )
-    )
-
-    screen.blit(self.rotated_surface, rotated_rect)
+        screen.blit(self.rotated_surface, rotated_rect)

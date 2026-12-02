@@ -1,6 +1,13 @@
 # This handles... everything? idk
 import pygame
 import sys
+import os
+import psutil
+process = psutil.Process(os.getpid())
+
+def memory_usage(stage):
+    ram = process.memory_info().rss / (1024 ** 2)
+    print(f"[MEMORY] {stage}: {ram:.2f} MB", flush=True)
 
 from assets.code.board import Board
 import assets.code.controls as controls
@@ -8,11 +15,13 @@ from assets.code.controls import handle_controls
 import assets.code.vars as vars
 
 pygame.init()
+memory_usage("After pygame.init()")
 
 screen_width = 1200
 screen_height = 675
 
 screen = pygame.display.set_mode((screen_width, screen_height))
+memory_usage("After display initialization")
 
 pygame.display.set_caption("Hackopoly")
 clock = pygame.time.Clock()
@@ -23,6 +32,7 @@ scale = vars.scale
 
 # Initialize board
 board = Board()
+memory_usage("After board initialization")
 # FPS font
 font = pygame.font.Font(None, 36)
 running = True
@@ -41,7 +51,6 @@ while running:
     # Draw board
     board.draw(
         screen,
-        scale=scale,
         rotation_angle=rotation_angle
     )
 
