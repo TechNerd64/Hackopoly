@@ -52,3 +52,32 @@ class Board:
             "22": {"path": "4", "value": 4},
             "chance": {"path": "chance", "value": 0}
         }
+        self.board_surface = self.load_board()
+
+def prepare_corner(corner_name):
+    svg_path = f"assets/corners/{corner_name}.svg"
+
+    png_data = resvg.svg_to_bytes(
+        svg_path=svg_path,
+        width=self.corner_width * self.render_scale,
+        height=self.corner_height * self.render_scale
+    )
+
+    image = pygame.image.load(io.BytesIO(png_data)).convert_alpha()
+    image = pygame.transform.smoothscale(image, (self.corner_width, self.corner_height))
+    return image
+
+
+def prepare_tile(tile_name):
+    svg_path = f"assets/tiles/{tile_name}.svg"
+
+    png_data = resvg.svg_to_bytes(
+        svg_path=svg_path,
+        width=self.tile_width * self.render_scale,
+        height=self.tile_height * self.render_scale
+    )
+
+    image = pygame.image.load(io.BytesIO(png_data)).convert_alpha()
+    image = pygame.transform.smoothscale(image, (self.tile_width, self.tile_height))
+    return image
+
