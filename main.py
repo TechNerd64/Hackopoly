@@ -5,6 +5,7 @@ import sys
 from assets.code.board import Board
 import assets.code.controls as controls
 from assets.code.controls import handle_controls
+import assets.code.vars as vars
 
 pygame.init()
 
@@ -17,7 +18,7 @@ pygame.display.set_caption("Hackopoly")
 clock = pygame.time.Clock()
 
 background_color = (30, 30, 30)
-scale = 0.5
+scale = vars.scale
 
 
 # Initialize board
