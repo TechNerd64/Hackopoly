@@ -1,7 +1,8 @@
-
+# This handles all... the board stuff.
 import pygame
 import resvg_py as resvg
 import io
+import assets.code.controls as controls
 
 
 class Board:
@@ -13,7 +14,7 @@ class Board:
         tile_height=150,
         tiles_per_side=9,
         render_scale=3,
-        x_offset=-100,
+        x_offset=0,
         y_offset=0
     ):
         self.corner_width = corner_width
@@ -23,8 +24,8 @@ class Board:
         self.tiles_per_side = tiles_per_side
         self.render_scale = render_scale
 
-        self.x_offset = x_offset
-        self.y_offset = y_offset
+        controls.x_offset = x_offset
+        controls.y_offset = y_offset
 
         self.board_size = (
             2 * self.corner_width +
@@ -107,11 +108,11 @@ class Board:
 
         corner_image = self.prepare_corner("GO")
 
-        top_y = self.y_offset
-        bottom_y = self.board_size - self.corner_height + self.y_offset
+        top_y = controls.y_offset
+        bottom_y = self.board_size - self.corner_height + controls.y_offset
 
-        left_x = self.x_offset
-        right_x = self.board_size - self.corner_width + self.x_offset
+        left_x = controls.x_offset
+        right_x = self.board_size - self.corner_width + controls.x_offset
 
         # Load and position tiles
         for i in range(self.tiles_per_side):
@@ -122,13 +123,13 @@ class Board:
             x = (
                 self.corner_width +
                 i * self.tile_width +
-                self.x_offset
+                controls.x_offset
             )
 
             y = (
                 self.corner_height +
                 i * self.tile_width +
-                self.y_offset
+                controls.y_offset
             )
 
             top_tile = pygame.transform.rotate(tile_image, 180)

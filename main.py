@@ -1,4 +1,4 @@
-
+# This handles... everything? idk
 import pygame
 import sys
 
@@ -12,20 +12,16 @@ screen_height = 675
 screen = pygame.display.set_mode((screen_width, screen_height))
 
 pygame.display.set_caption("Hackopoly")
-
 clock = pygame.time.Clock()
 
 background_color = (30, 30, 30)
-
-scale = 1
+scale = 0.5
 rotation_angle = 0
 
 # Initialize board
 board = Board()
-
 # FPS font
 font = pygame.font.Font(None, 36)
-
 running = True
 
 while running:
@@ -44,7 +40,6 @@ while running:
 
     # Display FPS
     fps = clock.get_fps()
-
     fps_text = font.render(
         f"FPS: {fps:.0f}",
         True,
