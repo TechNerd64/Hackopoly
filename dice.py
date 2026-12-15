@@ -8,7 +8,7 @@ import os
 pygame.init()
 
 WIDTH, HEIGHT = 800, 600
-TEXTURE_SIZE = 256
+TEXTURE_SIZE = 128
 
 pygame.display.gl_set_attribute(
     pygame.GL_CONTEXT_MAJOR_VERSION, 3
@@ -183,7 +183,7 @@ for number in range(1, 7):
     texture = ctx.texture(
         image.get_size(),
         4,
-        pygame.image.tostring(image, "RGBA", True)
+        pygame.image.tobytes(image, "RGBA", True)
     )
 
     texture.filter = (
