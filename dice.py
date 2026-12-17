@@ -31,8 +31,6 @@ pygame.display.set_caption("3D Dice")
 ctx = moderngl.create_context()
 ctx.enable(moderngl.DEPTH_TEST)
 
-# ---------- Shaders ----------
-
 vertex_shader = """
 #version 330
 

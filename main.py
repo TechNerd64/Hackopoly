@@ -20,7 +20,7 @@ memory_usage("After pygame.init()")
 screen_width = 1200
 screen_height = 675
 
-screen = pygame.display.set_mode((screen_width, screen_height))
+screen = pygame.display.set_mode((screen_width, screen_height), pygame.RESIZABLE)
 memory_usage("After display initialization")
 
 pygame.display.set_caption("Hackopoly")
@@ -42,6 +42,8 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+        elif event.type == pygame.VIDEORESIZE:
+            screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
     # Handle controls and board rotation
     rotation_angle = controls.rotation_angle
     handle_controls()
@@ -49,9 +51,10 @@ while running:
     screen.fill(background_color)
 
     # Draw board
+    screen_width, screen_height = screen.get_size()
     board.draw(
         screen,
-        rotation_angle=rotation_angle
+        rotation_angle=rotation_angle,
     )
 
     # Display FPS

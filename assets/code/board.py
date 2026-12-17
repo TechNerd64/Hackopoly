@@ -68,13 +68,7 @@ class Board:
         ]
 
         self.board_surface = self.load_board()
-        self.scaled_board = pygame.transform.smoothscale(
-        self.board_surface,
-        ( 
-            int(self.board_size * vars.scale),
-            int(self.board_size * vars.scale)
-        )
-)
+
 
     # Load corner SVG
     def prepare_corner(self, corner_name):
@@ -189,8 +183,25 @@ class Board:
         return board_surface
 
     # Display the board
-    # Display the board
     def draw(self, screen, rotation_angle=0):
+        screen_width, screen_height = screen.get_size()
+        padding = 40
+
+        avaliable_w = max(1, screen_width - padding * 2)
+        avaliable_h = max(1, screen_height - padding * 2)
+
+        scale_factor = min(avaliable_w / self.board_size, avaliable_h / self.board_size)
+
+        target_size = (
+            max(1, int(self.board_size * scale_factor)),
+            max(1, int(self.board_size * scale_factor))
+        )
+
+        if not hasattr(self, "last_size") or self.last_size != target_size:
+                    self.scaled_board = pygame.transform.smoothscale(self.board_surface, target_size)
+                    self.last_size = target_size
+                    self.last_angle = None
+
         if not hasattr(self, "last_angle") or self.last_angle != rotation_angle:
             self.rotated_surface = pygame.transform.rotate(
                 self.scaled_board,
